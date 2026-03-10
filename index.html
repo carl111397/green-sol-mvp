@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Sol — AI Crop Diagnosis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── BACKGROUND TEXTURE ── -->
+  <div class="bg-texture"></div>
+  <div class="bg-grid"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4C16 4 8 10 8 18C8 22.4 11.6 26 16 26C20.4 26 24 22.4 24 18C24 10 16 4 16 4Z" fill="currentColor" opacity="0.9"/>
+            <path d="M16 26V14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 20L12 16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 17L20 13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="logo-name">Green Sol</span>
+        <span class="logo-badge">MVP v0.1</span>
+      </div>
+      <nav class="nav-pills">
+        <span class="nav-pill active">Diagnosis</span>
+        <span class="nav-pill">Knowledge Base</span>
+        <span class="nav-pill">About</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="dot pulse"></span>
+      AI-Powered Agricultural Intelligence
+    </div>
+    <h1 class="hero-title">
+      Describe your crop problem.<br/>
+      <em>Get an instant diagnosis.</em>
+    </h1>
+    <p class="hero-sub">
+      Green Sol analyses your crop symptoms using an African agricultural knowledge base
+      to deliver actionable diagnosis and treatment plans in seconds.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">24</span>
+        <span class="stat-lbl">Crop Conditions</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">8</span>
+        <span class="stat-lbl">Crop Types</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-lbl">African Regions</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAIN DIAGNOSIS PANEL ── -->
+  <main class="main-panel">
+
+    <div class="diagnosis-card">
+
+      <!-- INPUT SECTION -->
+      <div class="input-section">
+        <div class="input-label">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+          Describe Your Crop Problem
+        </div>
+
+        <div class="textarea-wrap">
+          <textarea
+            id="problemInput"
+            placeholder="e.g. My maize leaves have yellow stripes and the plants are not growing well..."
+            rows="4"
+            oninput="handleInput()"
+          ></textarea>
+          <div class="char-count" id="charCount">0 / 500</div>
+        </div>
+
+        <!-- QUICK PROMPTS -->
+        <div class="quick-prompts">
+          <span class="quick-label">Try an example:</span>
+          <button class="quick-btn" onclick="useExample('My maize has yellow stripes and is not growing well')">🌽 Yellow maize</button>
+          <button class="quick-btn" onclick="useExample('Tomato leaves are curling and turning yellow')">🍅 Curling tomatoes</button>
+          <button class="quick-btn" onclick="useExample('My beans have small holes and chewed leaves')">🫘 Bean damage</button>
+          <button class="quick-btn" onclick="useExample('Fall armyworm eating my maize crop')">🐛 Armyworm</button>
+        </div>
+
+        <button class="diagnose-btn" id="diagnoseBtn" onclick="diagnose()" disabled>
+          <span class="btn-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          </span>
+          <span class="btn-text">Run Diagnosis</span>
+          <span class="btn-loader" id="btnLoader"></span>
+        </button>
+      </div>
+
+      <!-- RESULT SECTION -->
+      <div class="result-section" id="resultSection">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="placeholder-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+              <path d="M32 20C32 20 24 26 24 32C24 35.3 27.1 38 30.5 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <path d="M32 20C32 20 40 26 40 32C40 35.3 36.9 38 33.5 38" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <line x1="32" y1="38" x2="32" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+          </div>
+          <p>Your diagnosis will appear here.</p>
+          <p class="placeholder-hint">Describe your crop problem and click <strong>Run Diagnosis</strong>.</p>
+        </div>
+
+        <div class="result-content" id="resultContent" style="display:none">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- KNOWLEDGE BASE PREVIEW -->
+    <section class="kb-section">
+      <div class="kb-header">
+        <h2 class="kb-title">Knowledge Base</h2>
+        <p class="kb-sub">Green Sol's growing database of African crop conditions</p>
+      </div>
+      <div class="kb-grid" id="kbGrid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Green Sol</span>
+        <span class="footer-tagline">Agricultural Intelligence for Africa</span>
+      </div>
+      <div class="footer-meta">
+        <span>MVP v0.1 · Built for Kenya, Sub-Saharan Africa</span>
+        <span class="footer-sep">·</span>
+        <span>© 2024 Green Sol</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
